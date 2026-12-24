@@ -1,6 +1,7 @@
 packages:
   - excalidraw-app
   - packages/*
+  - ocp
   - examples/*
 
 overrides:

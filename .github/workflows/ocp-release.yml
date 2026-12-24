@@ -1,0 +1,28 @@
+name: ocp-release
+
+on:
+  push:
+    tags:
+      - "ocp-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:packages
+      - run: pnpm --dir ocp build
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: ocp/release/excalidraw-web-*.zip
